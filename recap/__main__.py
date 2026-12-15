@@ -17,6 +17,7 @@ from . import publish as publish_mod
 from .publish import index_path, page_url, publish, web_base
 from .render import render_html
 from .share import publish_cards
+from .theme import recolor
 from .sleeper import SleeperClient, find_league_id, week_view
 from .storylines import build_facts
 from .writer import write_recap
@@ -95,12 +96,14 @@ def main(argv: list[str] | None = None) -> int:
                 web_url = page_url(league, week)
                 common = dict(storyline=story, built=built, sign_off=league.style.sign_off)
                 notes = [w for w in result["warnings"] if "plain version" not in w]
-                html = render_html(dash, league.name, notes=notes, web_url=web_url, **common)
+                html = recolor(render_html(dash, league.name, notes=notes, web_url=web_url, **common),
+                               league.colors)
                 save_html(league, week, html)
-                cards = publish_cards(dash, league.name, league.slug, publish_mod.SITE_DIR, web_base())
-                page = publish(league, week, render_html(dash, league.name, web=True,
-                                                          index_href=index_path(league),
-                                                          cards=cards, **common))
+                cards = publish_cards(dash, league.name, league.slug, publish_mod.SITE_DIR, web_base(),
+                                      league.colors)
+                page = publish(league, week, recolor(render_html(dash, league.name, web=True,
+                                                                  index_href=index_path(league),
+                                                                  cards=cards, **common), league.colors))
                 print(f"{league.slug}: {len(cards)} share cards")
                 print(f"{league.slug}: web page {page.parent.name}/{page.name}"
                       + (f" -> {web_url}" if web_url else " (no RECAP_WEB_BASE, so no link in the email)"))

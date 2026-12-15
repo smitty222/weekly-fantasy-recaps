@@ -7,6 +7,8 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import theme
+
 LEAGUES_DIR = Path(__file__).resolve().parent.parent / "leagues"
 
 
@@ -36,6 +38,7 @@ class League:
     model: str = "claude-opus-5-5"
     style: Style = field(default_factory=Style)
     delivery_mode: str = "preview"
+    colors: dict[str, str] = field(default_factory=lambda: dict(theme.TURF))
 
     def week_for(self, today: dt.date) -> int | None:
         """The week whose games finished most recently, or None outside the season."""
@@ -67,6 +70,7 @@ def load_league(path: Path) -> League:
         model=raw.get("model", "claude-opus-5-5"),
         style=style,
         delivery_mode=raw.get("delivery", {}).get("mode", "preview"),
+        colors=theme.resolve(raw.get("colors")),
     )
 
 

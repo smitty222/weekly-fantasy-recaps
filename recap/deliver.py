@@ -46,10 +46,16 @@ def email_preview(league: League, week: int, result: dict, html: str | None = No
     """Sends through Resend. Returns a short status line; never raises."""
     if league.delivery_mode != "preview":
         return f"skipped: delivery mode '{league.delivery_mode}' isn't supported yet"
-    key = os.environ.get("RESEND_API_KEY")
-    to = os.environ.get("RECAP_PREVIEW_TO")
+    raw_key = os.environ.get("RESEND_API_KEY") or ""
+    raw_to = os.environ.get("RECAP_PREVIEW_TO") or ""
+    # Secrets pasted on a phone often pick up a space or a line break, which Resend refuses.
+    key, to = raw_key.strip(), raw_to.strip().strip("<>").strip()
     if not key or not to:
         return "skipped: RESEND_API_KEY or RECAP_PREVIEW_TO isn't set"
+    if (key, to) != (raw_key, raw_to):
+        print("::warning::trimmed extra spaces or line breaks from the saved key or address")
+    if not key.startswith("re_"):
+        print("::warning::the saved Resend key doesn't start with re_, so it may be incomplete")
     sender = os.environ.get("RECAP_FROM", "Fantasy Recaps <onboarding@resend.dev>")
     body = result["text"]
     if result["warnings"]:

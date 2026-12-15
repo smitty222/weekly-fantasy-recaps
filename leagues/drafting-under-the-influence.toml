@@ -1,0 +1,31 @@
+# One file per league. Copy this file to add another league.
+
+name = "Drafting Under the Influence"
+platform = "mfl"          # only MyFantasyLeague for now
+enabled = true
+
+# The number in the league's MFL link, e.g. .../2026/home/12345 -> "12345".
+league_id = "40558"
+# The league's own MFL server, from the same link (www43.myfantasyleague.com/2026/home/40558).
+mfl_host = "www43.myfantasyleague.com"
+
+season = 2026
+# Tuesday after Week 1's Monday night game. Week N's recap goes out N-1 weeks later.
+first_recap_date = "2026-09-15"
+last_week = 17
+
+# Only needed if the league's data isn't public. Name of a GitHub secret that
+# holds the commissioner's read-only MFL API key (it can't post or change anything).
+apikey_secret = "MFL_APIKEY_DUTI"
+
+[style]
+tone = "friendly ribbing, like a local sports-radio host who knows everyone in the league"
+length_words = 350
+sign_off = "The DUTI Recap Desk"
+# Team nicknames or running jokes Claude may use, e.g. { "0001" = "the defending champs" }
+nicknames = {}
+avoid = []
+
+[delivery]
+# "preview": email only the preview address (the RECAP_PREVIEW_TO secret). Nothing reaches the league.
+mode = "preview"

@@ -1,0 +1,710 @@
+{
+ "platform": "sleeper",
+ "league": {
+  "name": "The Sample League",
+  "season": "2026",
+  "roster_positions": [
+   "QB",
+   "RB",
+   "WR",
+   "FLEX",
+   "BN",
+   "BN",
+   "BN"
+  ],
+  "settings": {
+   "playoff_week_start": 5,
+   "playoff_teams": 2
+  }
+ },
+ "users": [
+  {
+   "user_id": "u1",
+   "display_name": "alpha",
+   "metadata": {
+    "team_name": "Alpha"
+   }
+  },
+  {
+   "user_id": "u2",
+   "display_name": "bravo",
+   "metadata": {
+    "team_name": "Bravo"
+   }
+  },
+  {
+   "user_id": "u3",
+   "display_name": "charlie",
+   "metadata": {
+    "team_name": "Charlie"
+   }
+  },
+  {
+   "user_id": "u4",
+   "display_name": "delta",
+   "metadata": {
+    "team_name": "Delta"
+   }
+  }
+ ],
+ "rosters": [
+  {
+   "roster_id": 1,
+   "owner_id": "u1",
+   "settings": {}
+  },
+  {
+   "roster_id": 2,
+   "owner_id": "u2",
+   "settings": {}
+  },
+  {
+   "roster_id": 3,
+   "owner_id": "u3",
+   "settings": {}
+  },
+  {
+   "roster_id": 4,
+   "owner_id": "u4",
+   "settings": {}
+  }
+ ],
+ "weeks": {
+  "1": [
+   {
+    "roster_id": 1,
+    "matchup_id": 1,
+    "starters": [
+     "r1QB0",
+     "r1RB1",
+     "r1WR3",
+     "r1RB2"
+    ],
+    "players": [
+     "r1QB0",
+     "r1RB1",
+     "r1RB2",
+     "r1WR3",
+     "r1WR4",
+     "r1TE5"
+    ],
+    "players_points": {
+     "r1QB0": 11.07,
+     "r1RB1": 6.22,
+     "r1RB2": 20.23,
+     "r1WR3": 4.03,
+     "r1WR4": 17.0,
+     "r1TE5": 12.24
+    },
+    "points": 41.55
+   },
+   {
+    "roster_id": 2,
+    "matchup_id": 1,
+    "starters": [
+     "r2QB0",
+     "r2RB1",
+     "r2WR3",
+     "r2RB2"
+    ],
+    "players": [
+     "r2QB0",
+     "r2RB1",
+     "r2RB2",
+     "r2WR3",
+     "r2WR4",
+     "r2TE5"
+    ],
+    "players_points": {
+     "r2QB0": 3.62,
+     "r2RB1": 16.21,
+     "r2RB2": 3.05,
+     "r2WR3": 14.14,
+     "r2WR4": 3.96,
+     "r2TE5": 4.54
+    },
+    "points": 37.02
+   },
+   {
+    "roster_id": 3,
+    "matchup_id": 2,
+    "starters": [
+     "r3QB0",
+     "r3RB1",
+     "r3WR3",
+     "r3RB2"
+    ],
+    "players": [
+     "r3QB0",
+     "r3RB1",
+     "r3RB2",
+     "r3WR3",
+     "r3WR4",
+     "r3TE5"
+    ],
+    "players_points": {
+     "r3QB0": 13.89,
+     "r3RB1": 25.15,
+     "r3RB2": 5.47,
+     "r3WR3": 8.25,
+     "r3WR4": 19.57,
+     "r3TE5": 28.54
+    },
+    "points": 52.76
+   },
+   {
+    "roster_id": 4,
+    "matchup_id": 2,
+    "starters": [
+     "r4QB0",
+     "r4RB1",
+     "r4WR3",
+     "r4RB2"
+    ],
+    "players": [
+     "r4QB0",
+     "r4RB1",
+     "r4RB2",
+     "r4WR3",
+     "r4WR4",
+     "r4TE5"
+    ],
+    "players_points": {
+     "r4QB0": 18.16,
+     "r4RB1": 13.11,
+     "r4RB2": 29.34,
+     "r4WR3": 3.3,
+     "r4WR4": 26.04,
+     "r4TE5": 10.11
+    },
+    "points": 63.91
+   }
+  ],
+  "2": [
+   {
+    "roster_id": 1,
+    "matchup_id": 1,
+    "starters": [
+     "r1QB0",
+     "r1RB1",
+     "r1WR3",
+     "r1RB2"
+    ],
+    "players": [
+     "r1QB0",
+     "r1RB1",
+     "r1RB2",
+     "r1WR3",
+     "r1WR4",
+     "r1TE5"
+    ],
+    "players_points": {
+     "r1QB0": 6.04,
+     "r1RB1": 5.3,
+     "r1RB2": 10.64,
+     "r1WR3": 24.85,
+     "r1WR4": 7.06,
+     "r1TE5": 18.28
+    },
+    "points": 46.83
+   },
+   {
+    "roster_id": 3,
+    "matchup_id": 1,
+    "starters": [
+     "r3QB0",
+     "r3RB1",
+     "r3WR3",
+     "r3RB2"
+    ],
+    "players": [
+     "r3QB0",
+     "r3RB1",
+     "r3RB2",
+     "r3WR3",
+     "r3WR4",
+     "r3TE5"
+    ],
+    "players_points": {
+     "r3QB0": 19.89,
+     "r3RB1": 12.43,
+     "r3RB2": 17.34,
+     "r3WR3": 3.76,
+     "r3WR4": 3.67,
+     "r3TE5": 7.77
+    },
+    "points": 53.42
+   },
+   {
+    "roster_id": 2,
+    "matchup_id": 2,
+    "starters": [
+     "r2QB0",
+     "r2RB1",
+     "fa1",
+     "r2RB2"
+    ],
+    "players": [
+     "r2QB0",
+     "r2RB1",
+     "r2RB2",
+     "r2WR3",
+     "r2WR4",
+     "r2TE5",
+     "fa1"
+    ],
+    "players_points": {
+     "r2QB0": 21.05,
+     "r2RB1": 13.97,
+     "r2RB2": 10.8,
+     "r2WR3": 18.4,
+     "r2WR4": 14.69,
+     "r2TE5": 10.39,
+     "fa1": 24.24
+    },
+    "points": 70.06
+   },
+   {
+    "roster_id": 4,
+    "matchup_id": 2,
+    "starters": [
+     "r4QB0",
+     "r4RB1",
+     "r4WR3",
+     "r4RB2"
+    ],
+    "players": [
+     "r4QB0",
+     "r4RB1",
+     "r4RB2",
+     "r4WR3",
+     "r4WR4",
+     "r4TE5"
+    ],
+    "players_points": {
+     "r4QB0": 21.57,
+     "r4RB1": 8.83,
+     "r4RB2": 18.08,
+     "r4WR3": 16.71,
+     "r4WR4": 26.5,
+     "r4TE5": 22.42
+    },
+    "points": 65.19
+   }
+  ],
+  "3": [
+   {
+    "roster_id": 1,
+    "matchup_id": 1,
+    "starters": [
+     "r1QB0",
+     "r1RB1",
+     "r1WR3",
+     "r1RB2"
+    ],
+    "players": [
+     "r1QB0",
+     "r1RB1",
+     "r1RB2",
+     "r1WR3",
+     "r1WR4",
+     "r1TE5"
+    ],
+    "players_points": {
+     "r1QB0": 10.06,
+     "r1RB1": 29.44,
+     "r1RB2": 5.31,
+     "r1WR3": 13.71,
+     "r1WR4": 23.2,
+     "r1TE5": 6.26
+    },
+    "points": 58.52
+   },
+   {
+    "roster_id": 4,
+    "matchup_id": 1,
+    "starters": [
+     "r4QB0",
+     "r4RB1",
+     "r4WR3",
+     "r4RB2"
+    ],
+    "players": [
+     "r4QB0",
+     "r4RB1",
+     "r4RB2",
+     "r4WR3",
+     "r4WR4",
+     "r4TE5"
+    ],
+    "players_points": {
+     "r4QB0": 15.69,
+     "r4RB1": 3.1,
+     "r4RB2": 20.71,
+     "r4WR3": 23.41,
+     "r4WR4": 18.04,
+     "r4TE5": 26.51
+    },
+    "points": 62.91
+   },
+   {
+    "roster_id": 2,
+    "matchup_id": 2,
+    "starters": [
+     "r2QB0",
+     "r2RB1",
+     "fa1",
+     "r2RB2"
+    ],
+    "players": [
+     "r2QB0",
+     "r2RB1",
+     "r2RB2",
+     "r2WR3",
+     "r2WR4",
+     "r2TE5",
+     "fa1"
+    ],
+    "players_points": {
+     "r2QB0": 10.78,
+     "r2RB1": 21.47,
+     "r2RB2": 18.64,
+     "r2WR3": 18.24,
+     "r2WR4": 14.77,
+     "r2TE5": 25.52,
+     "fa1": 28.45
+    },
+    "points": 79.34
+   },
+   {
+    "roster_id": 3,
+    "matchup_id": 2,
+    "starters": [
+     "r3QB0",
+     "r3RB1",
+     "r3WR3",
+     "r3RB2"
+    ],
+    "players": [
+     "r3QB0",
+     "r3RB1",
+     "r3RB2",
+     "r3WR3",
+     "r3WR4",
+     "r3TE5"
+    ],
+    "players_points": {
+     "r3QB0": 15.27,
+     "r3RB1": 20.6,
+     "r3RB2": 3.7,
+     "r3WR3": 21.64,
+     "r3WR4": 20.12,
+     "r3TE5": 29.81
+    },
+    "points": 61.21
+   }
+  ]
+ },
+ "next_week": [
+  {
+   "roster_id": 1,
+   "matchup_id": 1,
+   "starters": [
+    "r1QB0",
+    "r1RB1",
+    "r1WR3",
+    "r1RB2"
+   ],
+   "players": [
+    "r1QB0",
+    "r1RB1",
+    "r1RB2",
+    "r1WR3",
+    "r1WR4",
+    "r1TE5"
+   ],
+   "players_points": {
+    "r1QB0": 0.0,
+    "r1RB1": 0.0,
+    "r1RB2": 0.0,
+    "r1WR3": 0.0,
+    "r1WR4": 0.0,
+    "r1TE5": 0.0
+   },
+   "points": 0.0
+  },
+  {
+   "roster_id": 2,
+   "matchup_id": 1,
+   "starters": [
+    "r2QB0",
+    "r2RB1",
+    "fa1",
+    "r2RB2"
+   ],
+   "players": [
+    "r2QB0",
+    "r2RB1",
+    "r2RB2",
+    "r2WR3",
+    "r2WR4",
+    "r2TE5",
+    "fa1"
+   ],
+   "players_points": {
+    "r2QB0": 0.0,
+    "r2RB1": 0.0,
+    "r2RB2": 0.0,
+    "r2WR3": 0.0,
+    "r2WR4": 0.0,
+    "r2TE5": 0.0,
+    "fa1": 0.0
+   },
+   "points": 0.0
+  },
+  {
+   "roster_id": 3,
+   "matchup_id": 2,
+   "starters": [
+    "r3QB0",
+    "r3RB1",
+    "r3WR3",
+    "r3RB2"
+   ],
+   "players": [
+    "r3QB0",
+    "r3RB1",
+    "r3RB2",
+    "r3WR3",
+    "r3WR4",
+    "r3TE5"
+   ],
+   "players_points": {
+    "r3QB0": 0.0,
+    "r3RB1": 0.0,
+    "r3RB2": 0.0,
+    "r3WR3": 0.0,
+    "r3WR4": 0.0,
+    "r3TE5": 0.0
+   },
+   "points": 0.0
+  },
+  {
+   "roster_id": 4,
+   "matchup_id": 2,
+   "starters": [
+    "r4QB0",
+    "r4RB1",
+    "r4WR3",
+    "r4RB2"
+   ],
+   "players": [
+    "r4QB0",
+    "r4RB1",
+    "r4RB2",
+    "r4WR3",
+    "r4WR4",
+    "r4TE5"
+   ],
+   "players_points": {
+    "r4QB0": 0.0,
+    "r4RB1": 0.0,
+    "r4RB2": 0.0,
+    "r4WR3": 0.0,
+    "r4WR4": 0.0,
+    "r4TE5": 0.0
+   },
+   "points": 0.0
+  }
+ ],
+ "transactions": {
+  "1": [],
+  "2": [
+   {
+    "type": "waiver",
+    "status": "complete",
+    "adds": {
+     "fa1": 2
+    }
+   }
+  ],
+  "3": []
+ },
+ "players": {
+  "r1QB0": {
+   "full_name": "Alpha QB0",
+   "position": "QB",
+   "fantasy_positions": [
+    "QB"
+   ]
+  },
+  "r1RB1": {
+   "full_name": "Alpha RB1",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r1RB2": {
+   "full_name": "Alpha RB2",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r1WR3": {
+   "full_name": "Alpha WR3",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r1WR4": {
+   "full_name": "Alpha WR4",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r1TE5": {
+   "full_name": "Alpha TE5",
+   "position": "TE",
+   "fantasy_positions": [
+    "TE"
+   ]
+  },
+  "r2QB0": {
+   "full_name": "Bravo QB0",
+   "position": "QB",
+   "fantasy_positions": [
+    "QB"
+   ]
+  },
+  "r2RB1": {
+   "full_name": "Bravo RB1",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r2RB2": {
+   "full_name": "Bravo RB2",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r2WR3": {
+   "full_name": "Bravo WR3",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r2WR4": {
+   "full_name": "Bravo WR4",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r2TE5": {
+   "full_name": "Bravo TE5",
+   "position": "TE",
+   "fantasy_positions": [
+    "TE"
+   ]
+  },
+  "r3QB0": {
+   "full_name": "Charlie QB0",
+   "position": "QB",
+   "fantasy_positions": [
+    "QB"
+   ]
+  },
+  "r3RB1": {
+   "full_name": "Charlie RB1",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r3RB2": {
+   "full_name": "Charlie RB2",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r3WR3": {
+   "full_name": "Charlie WR3",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r3WR4": {
+   "full_name": "Charlie WR4",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r3TE5": {
+   "full_name": "Charlie TE5",
+   "position": "TE",
+   "fantasy_positions": [
+    "TE"
+   ]
+  },
+  "r4QB0": {
+   "full_name": "Delta QB0",
+   "position": "QB",
+   "fantasy_positions": [
+    "QB"
+   ]
+  },
+  "r4RB1": {
+   "full_name": "Delta RB1",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r4RB2": {
+   "full_name": "Delta RB2",
+   "position": "RB",
+   "fantasy_positions": [
+    "RB"
+   ]
+  },
+  "r4WR3": {
+   "full_name": "Delta WR3",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r4WR4": {
+   "full_name": "Delta WR4",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  },
+  "r4TE5": {
+   "full_name": "Delta TE5",
+   "position": "TE",
+   "fantasy_positions": [
+    "TE"
+   ]
+  },
+  "fa1": {
+   "full_name": "Waiver Hero",
+   "position": "WR",
+   "fantasy_positions": [
+    "WR"
+   ]
+  }
+ }
+}

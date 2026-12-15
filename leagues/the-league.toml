@@ -1,0 +1,27 @@
+# The League on Sleeper. Sleeper's league data is readable without a key.
+
+name = "The League"
+platform = "sleeper"
+enabled = true
+
+# Either one works. The username finds the league named above in that season.
+# The league ID is the long number in the league's link on sleeper.com.
+sleeper_username = "Rsmitty2"
+league_id = "1395182824335622144"
+
+season = 2026
+# Tuesday after Week 1's Monday night game. Week N's recap goes out N-1 weeks later.
+first_recap_date = "2026-09-15"
+last_week = 17
+
+[style]
+tone = "friendly ribbing, like a sports-radio host who has covered this league for ten years"
+length_words = 350
+sign_off = "The League Recap Desk"
+# Team nicknames or running jokes Claude may use, e.g. { "Team Name" = "the defending champs" }
+nicknames = {}
+avoid = []
+
+[delivery]
+# "preview": email only the preview address (the RECAP_PREVIEW_TO secret). Nothing reaches the league.
+mode = "preview"

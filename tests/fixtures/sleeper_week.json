@@ -1,0 +1,37 @@
+{
+  "platform": "sleeper",
+  "league": {"name": "The Sample League", "season": "2026"},
+  "users": [
+    {"user_id": "u1", "display_name": "ryan", "metadata": {"team_name": "Commish Chaos"}},
+    {"user_id": "u2", "display_name": "bigmike", "metadata": {}},
+    {"user_id": "u3", "display_name": "tdawg", "metadata": {"team_name": "Fourth and Long"}}
+  ],
+  "rosters": [
+    {"roster_id": 1, "owner_id": "u1", "settings": {"wins": 9, "losses": 4, "ties": 0, "fpts": 1580, "fpts_decimal": 42}},
+    {"roster_id": 2, "owner_id": "u2", "settings": {"wins": 9, "losses": 4, "ties": 0, "fpts": 1601, "fpts_decimal": 5}},
+    {"roster_id": 3, "owner_id": "u3", "settings": {"wins": 5, "losses": 8, "ties": 0, "fpts": 1402, "fpts_decimal": 90}},
+    {"roster_id": 4, "owner_id": null, "settings": {"wins": 3, "losses": 10, "ties": 0, "fpts": 1290, "fpts_decimal": 0}}
+  ],
+  "matchups": [
+    {"roster_id": 1, "matchup_id": 1, "points": 121.36,
+     "starters": ["p1", "p2", "0"], "players": ["p1", "p2", "p3"],
+     "players_points": {"p1": 30.5, "p2": 8.1, "p3": 22.4}},
+    {"roster_id": 2, "matchup_id": 1, "points": 119.9,
+     "starters": ["p4", "JAX"], "players": ["p4", "JAX"],
+     "players_points": {"p4": 41.2, "JAX": 14.0}},
+    {"roster_id": 3, "matchup_id": 2, "points": 140.0, "custom_points": 142.5,
+     "starters": ["p5"], "players": ["p5"], "players_points": {"p5": 25.0}},
+    {"roster_id": 4, "matchup_id": 2, "points": 88.7,
+     "starters": ["p6"], "players": ["p6"], "players_points": {"p6": 3.3}},
+    {"roster_id": 5, "matchup_id": null, "points": 99.0, "starters": [], "players": []}
+  ],
+  "players": {
+    "p1": {"full_name": "Joe Quarterback", "position": "QB"},
+    "p2": {"full_name": "Slow Runner", "position": "RB"},
+    "p3": {"full_name": "Fast Runner", "position": "RB"},
+    "p4": {"full_name": "Wide Out", "position": "WR"},
+    "JAX": {"first_name": "Jacksonville", "last_name": "Jaguars", "position": "DEF"},
+    "p5": {"full_name": "Tight End", "position": "TE"},
+    "p6": {"first_name": "Kick", "last_name": "Er", "position": "K"}
+  }
+}

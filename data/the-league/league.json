@@ -1,0 +1,22 @@
+{
+  "about": "The League before Sleeper (2014-2025), from the league record sheet and the Sleeper league history screens. Each seat is one spot in the league; a seat keeps its history when a new manager takes it over.",
+  "first_season": 2014,
+  "ppr_from": 2017,
+  "notes": [
+    "2014-16 used standard scoring, so those point totals run lower. Season point records count 2017 on.",
+    "Points for and against leave out playoff games.",
+    "Best weeks include playoff games; worst weeks are regular season only. Dill, Like The Pickle's 2017 is left out of worst weeks because the roster sat inactive."
+  ],
+  "seats": {
+    "seat-01": {"match": ["Vinegar Strokes"], "best_week": 185.16, "worst_week": 51.26},
+    "seat-02": {"match": ["Mind Goblins", "Cody's Commando"], "best_week": 198.86, "worst_week": 78.6},
+    "seat-03": {"match": ["The Pubercuts", "Rsmitty2"], "best_week": 190.68, "worst_week": 71.1},
+    "seat-04": {"match": ["An Orgy At Andres"], "best_week": 210.24, "worst_week": 72.7},
+    "seat-05": {"match": ["Glizzy Gobblers"], "best_week": 172.48, "worst_week": 68.44},
+    "seat-06": {"match": ["b wilk", "bwilk07"], "best_week": 172.44, "worst_week": 56.4},
+    "seat-07": {"match": ["Rafi's Pocket Dogs"], "best_week": 184.66, "worst_week": 71.8},
+    "seat-08": {"match": ["Ryan Top Cody Bottom", "danderson98"], "best_week": 194.18, "worst_week": 64.9},
+    "seat-09": {"match": ["Chalupa Batman", "Chelupa Batman"], "best_week": 180.3, "worst_week": 71.0},
+    "seat-10": {"match": ["Mamma Zedaker's Cookies", "Mama Zedaker's Cookies", "Mama Zedakers Cookies"], "best_week": 187.06, "worst_week": 55.22}
+  }
+}

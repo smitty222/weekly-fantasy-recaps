@@ -1,0 +1,77 @@
+name: Weekly recap
+
+on:
+  schedule:
+    - cron: "0 14 * * 2"   # Tuesdays 14:00 UTC (9 AM Eastern in winter, 10 AM in summer)
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "League file name without .toml (blank = all leagues)"
+        required: false
+      week:
+        description: "Week to recap (blank = the week that just ended)"
+        required: false
+
+permissions:
+  contents: write   # to commit each week's web page under site/, which Vercel serves
+
+concurrency: weekly-recap
+
+env:
+  # The Vercel project "fantasy-recaps" serves site/ from main at this address.
+  RECAP_WEB_BASE: https://fantasy-recaps-xi.vercel.app
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Get the card fonts
+        # Barlow (SIL Open Font License) for the share pictures. If this fails, the
+        # pictures fall back to a plain bold font and everything else carries on.
+        continue-on-error: true
+        run: |
+          mkdir -p fonts
+          for f in barlowcondensed/BarlowCondensed-Bold barlow/Barlow-SemiBold barlow/Barlow-Regular; do
+            curl -fsSL --retry 3 -o "fonts/$(basename "$f").ttf" \
+              "https://raw.githubusercontent.com/google/fonts/main/ofl/$f.ttf"
+          done
+      - name: Write recaps and web pages
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MFL_APIKEY_DUTI: ${{ secrets.MFL_APIKEY_DUTI }}
+          LEAGUE: ${{ inputs.league }}
+          WEEK: ${{ inputs.week }}
+        run: |
+          args=(--queue-email)
+          [ -n "$LEAGUE" ] && args+=(--league "$LEAGUE")
+          [ -n "$WEEK" ] && args+=(--week "$WEEK")
+          python -m recap "${args[@]}"
+      - name: Publish web pages
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain -- site)" ]; then echo "no page changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- site
+          git commit -m "Publish recap pages"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Email recaps
+        if: always()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RECAP_PREVIEW_TO: ${{ secrets.RECAP_PREVIEW_TO }}
+          # Only main deploys to the web address, so only wait for the page there.
+          RECAP_WAIT_FOR_PAGE: ${{ github.ref_name == 'main' }}
+        run: python -m recap.send_queued
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recaps
+          path: out/
+          if-no-files-found: ignore

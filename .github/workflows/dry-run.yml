@@ -1,0 +1,29 @@
+name: Dry run
+
+# On every pull request: write a plain recap of the week that just ended for each
+# league that's set up. No Claude key and no email key are passed in, so it costs
+# nothing and sends nothing. The recaps show on the run's summary page.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Write plain recaps, no email
+        run: python -m recap --no-email --print
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dry-run-recaps
+          path: out/
+          if-no-files-found: ignore

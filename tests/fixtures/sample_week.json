@@ -1,0 +1,41 @@
+{
+  "_note": "Made-up sample data in MFL's export shape, for tests only.",
+  "league": {"league": {"name": "Sample League", "franchises": {"franchise": [
+    {"id": "0001", "name": "Gridiron Grandpas"},
+    {"id": "0002", "name": "Taco Corp"},
+    {"id": "0003", "name": "Bench Warmers"},
+    {"id": "0004", "name": "Waiver Wire Wizards"}
+  ]}}},
+  "weeklyResults": {"weeklyResults": {"week": "14", "matchup": [
+    {"franchise": [
+      {"id": "0001", "score": "118.40", "result": "W", "player": [
+        {"id": "100", "status": "starter", "score": "31.20"},
+        {"id": "101", "status": "starter", "score": "4.10"},
+        {"id": "102", "status": "nonstarter", "score": "19.70"}
+      ]},
+      {"id": "0002", "score": "117.90", "result": "L", "player": [
+        {"id": "200", "status": "starter", "score": "22.00"}
+      ]}
+    ]},
+    {"franchise": [
+      {"id": "0003", "score": "71.25", "result": "L", "player": {"id": "300", "status": "starter", "score": "9.00"}},
+      {"id": "0004", "score": "140.05", "result": "W", "player": [
+        {"id": "400", "status": "starter", "score": "35.60"}
+      ]}
+    ]}
+  ]}},
+  "leagueStandings": {"leagueStandings": {"franchise": [
+    {"id": "0001", "h2hw": "9", "h2hl": "5", "h2ht": "0", "pf": "1610.30"},
+    {"id": "0002", "h2hw": "7", "h2hl": "7", "h2ht": "0", "pf": "1544.80"},
+    {"id": "0003", "h2hw": "4", "h2hl": "10", "h2ht": "0", "pf": "1402.15"},
+    {"id": "0004", "h2hw": "8", "h2hl": "6", "h2ht": "0", "pf": "1588.00"}
+  ]}},
+  "players": {"players": {"player": [
+    {"id": "100", "name": "Runner, Rex", "position": "RB"},
+    {"id": "101", "name": "Hands, Butter", "position": "WR"},
+    {"id": "102", "name": "Speedy, Sam", "position": "WR"},
+    {"id": "200", "name": "Arm, Cannon", "position": "QB"},
+    {"id": "300", "name": "Kicker, Kenny", "position": "PK"},
+    {"id": "400", "name": "Gunslinger, Gus", "position": "QB"}
+  ]}}
+}

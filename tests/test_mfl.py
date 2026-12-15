@@ -115,6 +115,11 @@ class MFLSeasonTests(unittest.TestCase):
         page = render_html(d, "Sample MFL League", web=True, index_href="/x/", cards=cards)
         self.assertIn("Week 3", page)
         self.assertTrue(cards)
+        # the score chart has one bar per week, the two-game week included, with real week numbers
+        self.assertEqual([w["week"] for w in felons["weekly"]], [1, 2, 3])
+        self.assertEqual(len(felons["weekly"][1]["results"]), 2)
+        self.assertIn("Week 2: ", page)
+        self.assertNotIn("Week 4: ", page)
 
     def test_plain_facts_from_the_same_data(self):
         f = build_facts(week_view(self.season, 2), 2)

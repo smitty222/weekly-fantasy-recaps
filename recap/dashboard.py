@@ -95,7 +95,7 @@ def _games(matchups: list) -> list[list[dict]]:
 def _results(season: dict, upto: int, regular_last: int, use_median: bool) -> dict:
     """Records and per-week results for every roster through week `upto`."""
     table = {r["roster_id"]: {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0,
-                              "results": [], "scores": [], "allplay_w": 0, "allplay_l": 0}
+                              "results": [], "scores": [], "weekly": [], "allplay_w": 0, "allplay_l": 0}
              for r in season.get("rosters", [])}
     for w in range(1, min(upto, regular_last) + 1):
         ms = season["weeks"].get(str(w), [])
@@ -111,7 +111,7 @@ def _results(season: dict, upto: int, regular_last: int, use_median: bool) -> di
             for me, them in ((a, b), (b, a)):
                 t = table.setdefault(me["roster_id"], {"wins": 0, "losses": 0, "ties": 0,
                                                        "pf": 0.0, "pa": 0.0, "results": [],
-                                                       "scores": [], "allplay_w": 0, "allplay_l": 0})
+                                                       "scores": [], "weekly": [], "allplay_w": 0, "allplay_l": 0})
                 mine, theirs = _score(me), _score(them)
                 res = "W" if mine > theirs else "L" if mine < theirs else "T"
                 t["wins" if res == "W" else "losses" if res == "L" else "ties"] += 1
@@ -121,8 +121,10 @@ def _results(season: dict, upto: int, regular_last: int, use_median: bool) -> di
                 t["pa"] = round(t["pa"] + theirs, 2)
                 if me["roster_id"] not in counted:  # all-play once a week
                     counted.add(me["roster_id"])
+                    t["weekly"].append({"week": w, "score": round(mine, 2), "results": ""})
                     t["allplay_w"] += sum(1 for s in scores if s < mine)
                     t["allplay_l"] += sum(1 for s in scores if s > mine)
+                t["weekly"][-1]["results"] += res
                 if use_median and mine != mid:
                     t["wins" if mine > mid else "losses"] += 1
     return table
@@ -208,7 +210,7 @@ def build_dashboard(season: dict, week: int, highlight: str | None = None) -> di
             "clinched": in_regular and can_catch < playoff_teams,
             "eliminated": in_regular and out_of_reach >= playoff_teams,
             "allplay": f"{t['allplay_w']}-{t['allplay_l']}",
-            "scores": t["scores"], "results": t["results"],
+            "scores": t["scores"], "results": t["results"], "weekly": t.get("weekly", []),
         })
     cut_in = [s["team"] for s in standings[:playoff_teams]
               if seed_before.get(order[s["seed"] - 1], 0) > playoff_teams and week > 1]

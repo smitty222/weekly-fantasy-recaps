@@ -77,9 +77,14 @@ def _standing_attrs(s: dict) -> str:
 def _trend_row(s: dict, d: dict) -> str:
     """On the web page, a hidden row under each team in the playoff race with its weekly
     scores as bars (green wins, red losses). Tapping the team opens it."""
-    if _WEB.get() is None or not s.get("scores"):
+    if _WEB.get() is None or not (s.get("weekly") or s.get("scores")):
         return ""
-    scores, results = s["scores"], s.get("results") or []
+    # One bar per week: a team with two games in a week scored once that week.
+    weekly = s.get("weekly") or [{"week": i + 1, "score": v, "results": r}
+                                 for i, (v, r) in enumerate(zip(s["scores"], (s.get("results") or []) + [""] * len(s["scores"])))]
+    scores = [x["score"] for x in weekly]
+    weeks = [x["week"] for x in weekly]
+    results = [x["results"] for x in weekly]
     top = max(max(scores), 1.0)
     n = len(scores)
     gap, width, height = 4, 300, 64
@@ -89,9 +94,11 @@ def _trend_row(s: dict, d: dict) -> str:
     for i, v in enumerate(scores):
         h = max(2.0, v / top * height)
         x = i * (bar + gap)
-        color = DOT_W if i < len(results) and results[i] == "W" else DOT_L if i < len(results) and results[i] == "L" else "#cccccc"
+        res = results[i]
+        color = DOT_W if res and set(res) == {"W"} else DOT_L if res and set(res) == {"L"} else "#cccccc"
+        note = f" ({res.count('W')}-{res.count('L')})" if len(res) > 1 else ""
         bars.append(f'<rect x="{x:.1f}" y="{height - h:.1f}" width="{bar:.1f}" height="{h:.1f}" rx="2" fill="{color}">'
-                    f'<title>Week {i + 1}: {_n(v)}</title></rect>')
+                    f'<title>Week {weeks[i]}: {_n(v)}{note}</title></rect>')
     ay = height - avg / top * height
     best = max(range(n), key=lambda i: scores[i])
     worst = min(range(n), key=lambda i: scores[i])
@@ -99,10 +106,11 @@ def _trend_row(s: dict, d: dict) -> str:
             f'<svg viewBox="0 0 {width} {height + 14}" width="100%" role="img" '
             f'aria-label="{_e(s["team"])} weekly scores">{"".join(bars)}'
             f'<line x1="0" x2="{width}" y1="{ay:.1f}" y2="{ay:.1f}" stroke="{CHALK}" stroke-dasharray="4 4" stroke-width="1" opacity=".6"/>'
-            f'<text x="0" y="{height + 12}" fill="{BOARD_MUTE}" font-size="10" font-family="Barlow,Arial">Week 1</text>'
-            f'<text x="{width}" y="{height + 12}" fill="{BOARD_MUTE}" font-size="10" font-family="Barlow,Arial" text-anchor="end">Week {n}</text></svg>'
+            f'<text x="0" y="{height + 12}" fill="{BOARD_MUTE}" font-size="10" font-family="Barlow,Arial">Week {weeks[0]}</text>'
+            f'<text x="{width}" y="{height + 12}" fill="{BOARD_MUTE}" font-size="10" font-family="Barlow,Arial" text-anchor="end">Week {weeks[-1]}</text></svg>'
             f'<div style="font:13px {BODY};color:{BOARD_MUTE}">Average {_n(avg)} (dashed line). '
-            f'Best {_n(scores[best])} in week {best + 1}, worst {_n(scores[worst])} in week {worst + 1}.</div>'
+            f'Best {_n(scores[best])} in week {weeks[best]}, worst {_n(scores[worst])} in week {weeks[worst]}.'
+            f'{" Gray: a two-game week split 1-1." if any(len(set(r)) > 1 for r in results) else ""}</div>'
             f'</td></tr>')
 
 

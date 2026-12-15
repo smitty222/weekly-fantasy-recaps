@@ -54,6 +54,9 @@ def email_preview(league: League, week: int, result: dict, html: str | None = No
         return "skipped: RESEND_API_KEY or RECAP_PREVIEW_TO isn't set"
     if (key, to) != (raw_key, raw_to):
         print("::warning::trimmed extra spaces or line breaks from the saved key or address")
+    # Phone keyboards capitalize the first letter. Email addresses aren't case-sensitive,
+    # but Resend's test sender only mails the account's own address and compares it exactly.
+    to = to.lower()
     if not key.startswith("re_"):
         print("::warning::the saved Resend key doesn't start with re_, so it may be incomplete")
     sender = os.environ.get("RECAP_FROM", "Fantasy Recaps <onboarding@resend.dev>")

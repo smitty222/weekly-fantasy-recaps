@@ -32,7 +32,7 @@ Resend's test sender only delivers to the address on your own Resend account, so
 
 ## Running it
 
-- **Automatically:** Tuesdays at 14:00 UTC, once this is on `main`.
+- **Automatically:** Tuesdays at 12:00 UTC (7 AM Eastern), once this is on `main`.
 - **By hand:** Actions > Weekly recap > Run workflow, with an optional league and week.
 - **On every pull request:** the Dry run workflow writes a free plain recap of the week that just ended, with no email.
 - **Locally:** `pip install -r requirements.txt`, then `python -m recap --week 14 --no-email`.

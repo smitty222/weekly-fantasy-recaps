@@ -2,7 +2,7 @@ name: Weekly recap
 
 on:
   schedule:
-    - cron: "0 14 * * 2"   # Tuesdays 14:00 UTC (9 AM Eastern in winter, 10 AM in summer)
+    - cron: "0 12 * * 2"   # Tuesdays 12:00 UTC (7 AM Eastern in winter, 8 AM in summer)
   workflow_dispatch:
     inputs:
       league:

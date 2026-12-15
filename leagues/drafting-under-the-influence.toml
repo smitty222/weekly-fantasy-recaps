@@ -27,9 +27,9 @@ nicknames = {}
 avoid = []
 
 [colors]
-# A preset from recap/theme.py (turf, midnight, taproom): this one is deep burgundy and amber.
-# Change any single color too, e.g. hot = "#ff6a13" for the accent.
-preset = "taproom"
+# A preset from recap/theme.py (turf, midnight, taproom, mfl): this one matches the
+# league's MyFantasyLeague site, navy and red. Change any single color too, e.g. hot = "#ff6a13".
+preset = "mfl"
 
 [delivery]
 # "preview": email only the preview address (the RECAP_PREVIEW_TO secret). Nothing reaches the league.

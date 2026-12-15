@@ -21,6 +21,11 @@ class ThemeTests(unittest.TestCase):
         out = theme.recolor("#0f4a2c #ff6a13", colors)
         self.assertEqual(out, "#ff6a13 #123456")
 
+    def test_highlight_tint_follows_the_accent(self):
+        colors = theme.resolve({"preset": "mfl"})
+        out = theme.recolor("background:rgba(255,106,19,.16)", colors)
+        self.assertEqual(out, "background:rgba(232,57,47,.16)")
+
     def test_typos_fail_loudly(self):
         with self.assertRaises(ValueError):
             theme.resolve({"preset": "nope"})

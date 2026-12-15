@@ -22,7 +22,8 @@ Copy `leagues/the-league.toml` (Sleeper) or `leagues/drafting-under-the-influenc
 ### League colors
 
 Each league file can pick its colors with a `[colors]` table: `preset = "turf"` (green and
-orange, the default), `"midnight"` (navy and gold) or `"taproom"` (burgundy and amber), and
+orange, the default), `"midnight"` (navy and gold), `"taproom"` (burgundy and amber) or `"mfl"` (the navy and
+red of MyFantasyLeague's own site), and
 any single color can be changed too, such as `hot = "#ff6a13"` for the accent. The presets
 and every color they set are in `recap/theme.py`. The email, web pages and share pictures
 all use them.

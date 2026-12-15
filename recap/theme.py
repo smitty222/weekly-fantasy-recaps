@@ -44,6 +44,14 @@ PRESETS: dict[str, dict[str, str]] = {
         "page": "#f9f6f5", "page_bg": "#ede6e6", "line": "#e6dcdd",
         "note_bg": "#fff3e0", "note_ink": "#8a4b00",
     },
+    # MyFantasyLeague's own look: its navy top bar and buttons, its red stripes and
+    # headers, and its light gray pages.
+    "mfl": {
+        "night": "#000033", "turf": "#0d0d45", "turf2": "#1a1a5e", "hot": "#e8392f",
+        "header_text": "#c9cbe0", "board_mute": "#a3a6c6", "chalk": "#f4f4f8",
+        "page": "#f6f6f6", "page_bg": "#eeeeee", "line": "#dddddd",
+        "note_bg": "#fbeaea", "note_ink": "#800000",
+    },
 }
 
 _HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -74,6 +82,11 @@ def recolor(html: str, colors: dict[str, str] | None) -> str:
     swap = {TURF[r].lower(): colors[r] for r in TURF if colors.get(r, TURF[r]).lower() != TURF[r].lower()}
     if not swap:
         return html
+    # The highlighted row is a see-through tint of the accent, written as rgba.
+    hot = colors.get("hot", TURF["hot"]).lower()
+    if hot != TURF["hot"]:
+        r, g, b = rgb(hot)
+        swap["rgba(255,106,19,"] = f"rgba({r},{g},{b},"
     pattern = re.compile("|".join(re.escape(k) for k in swap), re.IGNORECASE)
     return pattern.sub(lambda m: swap[m.group(0).lower()], html)
 

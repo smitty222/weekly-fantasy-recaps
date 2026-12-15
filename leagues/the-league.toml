@@ -22,11 +22,6 @@ sign_off = "The League Recap Desk"
 nicknames = {}
 avoid = []
 
-[colors]
-# A preset from recap/theme.py (turf, midnight, taproom): this one is navy and gold.
-# Change any single color too, e.g. hot = "#ff6a13" for the accent.
-preset = "midnight"
-
 [delivery]
 # "preview": email only the preview address (the RECAP_PREVIEW_TO secret). Nothing reaches the league.
 mode = "preview"

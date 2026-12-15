@@ -57,6 +57,7 @@ def main() -> int:
         print(f"{league.slug}: week {item['week']}: {status}")
         if status.startswith("email failed"):
             failures += 1
+            print(f"::error::{league.slug} week {item['week']}: {status}")
     return 1 if failures else 0
 
 

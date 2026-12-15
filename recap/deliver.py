@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -71,8 +72,17 @@ def email_preview(league: League, week: int, result: dict, html: str | None = No
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return f"emailed preview (HTTP {resp.status})"
-    except Exception as exc:  # report, don't crash the other leagues
-        return f"email failed: {exc}"
+    except urllib.error.HTTPError as exc:  # report, don't crash the other leagues
+        # Only the status and Resend's error type: the message can hold an address,
+        # and this line shows in a public repository's run notes.
+        kind = ""
+        try:
+            kind = str(json.loads(exc.read().decode() or "{}").get("name", ""))[:40]
+        except Exception:
+            pass
+        return f"email failed: HTTP {exc.code}" + (f" ({kind})" if kind else "")
+    except Exception as exc:
+        return f"email failed: {type(exc).__name__}"
 
 
 def queue_email(league: League, week: int, result: dict, html: str | None = None,

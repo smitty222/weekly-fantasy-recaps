@@ -19,6 +19,21 @@ FONT_DIR = Path(__file__).resolve().parent.parent / "fonts"
 
 NIGHT, TURF, CHALK, HOT = (8, 48, 28), (15, 74, 44), (243, 246, 242), (255, 106, 19)
 MUTE, WIN, LOSS = (169, 192, 177), (79, 214, 144), (232, 91, 79)
+YARD, RULE = (20, 66, 42), (40, 90, 62)  # faint yard lines, footer rule
+
+
+def set_colors(colors: dict[str, str] | None) -> None:
+    """Draws the pictures in a league's colors (see theme.py). The turf colors keep the
+    original pictures exactly."""
+    global NIGHT, TURF, CHALK, HOT, MUTE, YARD, RULE
+    from . import theme
+    c = colors or theme.TURF
+    NIGHT, TURF, CHALK, HOT, MUTE = (theme.rgb(c[k]) for k in ("night", "turf", "chalk", "hot", "board_mute"))
+    if all(c[k].lower() == theme.TURF[k] for k in ("night", "turf", "turf2", "board_mute")):
+        YARD, RULE = (20, 66, 42), (40, 90, 62)
+    else:
+        YARD = theme.mix(NIGHT, theme.rgb(c["turf2"]), 0.75)
+        RULE = theme.mix(TURF, MUTE, 0.3)
 
 
 def _slug(text: str) -> str:
@@ -270,7 +285,7 @@ def _canvas(accent):
         t = max(0.0, 1 - y / H)
         draw.line([(0, y), (W, y)], fill=tuple(int(NIGHT[i] + (TURF[i] - NIGHT[i]) * t) for i in range(3)))
     for x in range(0, W, 100):  # faint yard lines
-        draw.line([(x, 0), (x, H)], fill=(20, 66, 42), width=2)
+        draw.line([(x, 0), (x, H)], fill=YARD, width=2)
     draw.rectangle([0, 0, W, 14], fill=HOT)
     draw.rectangle([0, 14, 16, H], fill=accent)
     return img, draw
@@ -279,7 +294,7 @@ def _canvas(accent):
 def _footer(draw, league_name: str, season: str, week: int) -> None:
     x, inner = 70, W - 140
     foot = _font(SEMI, 28)
-    draw.line([(x, H - 84), (W - 70, H - 84)], fill=(40, 90, 62), width=2)
+    draw.line([(x, H - 84), (W - 70, H - 84)], fill=RULE, width=2)
     left = _clip(draw, f"{league_name} · {season} · Week {week}", foot, inner - 330)
     draw.text((x, H - 66), left, font=foot, fill=MUTE)
     mark = _font(COND, 36)
@@ -401,7 +416,8 @@ def share_page(m: dict, league_name: str, slug: str, week: int, base: str | None
         f'See the full week {week} recap</a></div></body></html>')
 
 
-def publish_cards(d: dict, league_name: str, slug: str, site_dir: Path, base: str | None) -> list[dict]:
+def publish_cards(d: dict, league_name: str, slug: str, site_dir: Path, base: str | None,
+                  colors: dict[str, str] | None = None) -> list[dict]:
     """Writes each section's picture and page under site/<slug>/share/. Returns the cards
     that got a picture, so the page only offers Share where there is one to send."""
     try:
@@ -409,11 +425,14 @@ def publish_cards(d: dict, league_name: str, slug: str, site_dir: Path, base: st
     except ImportError:
         print("share cards skipped: Pillow isn't installed")
         return []
+    from .theme import recolor
+    set_colors(colors)
     folder = site_dir / slug / "share"
     folder.mkdir(parents=True, exist_ok=True)
     made = []
     for m in sections(d, league_name):
         (folder / f"{m['id']}.png").write_bytes(section_picture(m, league_name, str(d["season"]), d["week"]))
-        (folder / f"{m['id']}.html").write_text(share_page(m, league_name, slug, d["week"], base))
+        (folder / f"{m['id']}.html").write_text(recolor(share_page(m, league_name, slug, d["week"], base), colors))
         made.append(m)
+    set_colors(None)
     return made

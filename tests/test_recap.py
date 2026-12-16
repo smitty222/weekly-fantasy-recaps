@@ -142,6 +142,27 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("record watch", page.lower())
         self.assertNotIn("View on the web", out.read_text())  # no RECAP_WEB_BASE, no link
 
+    def test_published_week_is_skipped_by_a_late_scheduled_run(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        from recap import publish as publish_mod
+        from recap.__main__ import main
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(publish_mod, "SITE_DIR", Path(tmp)), \
+                mock.patch.dict(os.environ, {}, clear=True):
+            (Path(tmp) / "the-league").mkdir()
+            (Path(tmp) / "the-league" / "week-03.html").write_text("already live")
+            log = io.StringIO()
+            with redirect_stdout(log), mock.patch("recap.__main__.write_recap") as write:
+                code = main(["--league", "the-league", "--fixture", str(SEASON_FIXTURE),
+                             "--week", "3", "--queue-email", "--skip-published"])
+            page = (Path(tmp) / "the-league" / "week-03.html").read_text()
+        self.assertEqual(code, 0)
+        write.assert_not_called()
+        self.assertEqual(page, "already live")
+        self.assertIn("already published", log.getvalue())
+
 
 class WriterTests(unittest.TestCase):
     def test_fact_check_catches_made_up_scores(self):

@@ -57,6 +57,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--print", action="store_true", help="also print the recap in the log")
     ap.add_argument("--queue-email", action="store_true",
                     help="hold each email until python -m recap.send_queued (after pages go live)")
+    ap.add_argument("--skip-published", action="store_true",
+                    help="skip a league whose page for the week is already published, so a late "
+                         "or backup scheduled run never sends the same recap twice")
     args = ap.parse_args(argv)
 
     today = dt.datetime.now(ZoneInfo("America/New_York")).date()
@@ -67,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
         week = args.week or league.week_for(today)
         if week is None:
             print(f"{league.slug}: no recap this week (outside the season)")
+            continue
+        if args.skip_published and (publish_mod.SITE_DIR / league.slug / f"week-{week:02d}.html").exists():
+            print(f"{league.slug}: week {week} is already published, so this run skips it")
             continue
         try:
             if args.fixture:

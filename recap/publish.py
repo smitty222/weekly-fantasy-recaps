@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .config import League
 from .render import render_index
+from .theme import recolor
 
 SITE_DIR = Path(__file__).resolve().parent.parent / "site"
 _WEEK = re.compile(r"^week-(\d+)\.html$")
@@ -38,7 +39,7 @@ def publish(league: League, week: int, html: str, site_dir: Path | None = None) 
     page = folder / f"week-{week:02d}.html"
     page.write_text(html)
     weeks = [int(m.group(1)) for f in folder.iterdir() if (m := _WEEK.match(f.name))]
-    (folder / "index.html").write_text(
+    (folder / "index.html").write_text(recolor(
         render_index(league.name, league.slug, weeks, league.style.sign_off,
-                     "MyFantasyLeague" if league.platform == "mfl" else "Sleeper"))
+                     "MyFantasyLeague" if league.platform == "mfl" else "Sleeper"), league.colors))
     return page

@@ -2,7 +2,13 @@ name: Weekly recap
 
 on:
   schedule:
-    - cron: "0 12 * * 2"   # Tuesdays 12:00 UTC (7 AM Eastern in winter, 8 AM in summer)
+    # Tuesdays, Eastern winter time (an hour later in summer). GitHub starts scheduled runs
+    # when it can, and the top of the hour is its busiest, so the main run is a few minutes
+    # before 7 AM and two backups follow. Whichever runs first sends the recap; the others
+    # see the week's page is already published and skip it, so nobody gets it twice.
+    - cron: "53 11 * * 2"   # 6:53 AM
+    - cron: "23 12 * * 2"   # 7:23 AM backup
+    - cron: "47 13 * * 2"   # 8:47 AM backup
   workflow_dispatch:
     inputs:
       league:
@@ -27,6 +33,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Catch up with main
+        # A backup run can be queued behind the run that just published the week, so it
+        # reads the newest pages before deciding whether there's anything left to do.
+        if: github.event_name == 'schedule'
+        run: git pull --ff-only origin "${GITHUB_REF_NAME}"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -49,6 +60,7 @@ jobs:
           WEEK: ${{ inputs.week }}
         run: |
           args=(--queue-email)
+          [ "${{ github.event_name }}" = "schedule" ] && args+=(--skip-published)
           [ -n "$LEAGUE" ] && args+=(--league "$LEAGUE")
           [ -n "$WEEK" ] && args+=(--week "$WEEK")
           python -m recap "${args[@]}"
